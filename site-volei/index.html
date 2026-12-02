@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jogo de Vôlei — Aprenda do básico ao avançado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a5b;--blue:#1e6fd9;--yellow:#ffc933;--bg:#f4f6fa;--card:#fff;--text:#2b3445;--muted:#6b7587;--line:#dde3ee;--court:#f0a04b;--shadow:0 6px 22px rgba(11,42,91,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#9cc3ff;--bg:#0c1424;--card:#141f36;--text:#e3e9f5;--muted:#9aa7bf;--line:#26345a;--shadow:0 6px 22px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--navy:#9cc3ff;--bg:#0c1424;--card:#141f36;--text:#e3e9f5;--muted:#9aa7bf;--line:#26345a;--shadow:0 6px 22px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{font-family:'Poppins','Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:#0b2a5b;padding:env(safe-area-inset-top,0px) 4vw 0;display:flex;align-items:center;justify-content:space-between;height:calc(64px + env(safe-area-inset-top,0px));box-shadow:0 2px 14px rgba(0,0,0,.25)}
+nav b{color:#fff;font-weight:800;letter-spacing:.5px}nav b span{color:var(--yellow)}
+nav ul{list-style:none;display:flex;gap:4px;padding:0}
+nav a{color:#dbe6fb;text-decoration:none;font-size:.82rem;font-weight:500;padding:8px 10px;border-radius:20px;transition:.2s}
+nav a:hover{background:var(--yellow);color:#0b2a5b}
+#burger{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
+@media(max-width:1000px){#burger{display:block}nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:#0b2a5b;flex-direction:column;padding:10px 4vw 16px}nav ul.open{display:flex}}
+.hero{min-height:100vh;padding:120px 6vw 70px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,#0b2a5b,#1e6fd9);color:#fff;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;line-height:1.05}.hero h1 em{color:var(--yellow);font-style:normal}
+.hero h2{font-weight:500;font-size:1.3rem;margin:14px 0 18px;color:#cfe0ff}
+.hero p{max-width:520px;color:#e6eefc}
+.btn{display:inline-block;margin-top:26px;background:var(--yellow);color:#0b2a5b;font:700 .95rem 'Poppins',sans-serif;padding:14px 30px;border:0;border-radius:40px;cursor:pointer;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:.25s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.sm{margin:12px 0 0;padding:9px 20px;font-size:.8rem;box-shadow:none}
+.hero svg{width:100%;max-height:480px}
+.ball{animation:bob 3s ease-in-out infinite;transform-origin:center}@keyframes bob{50%{transform:translateY(-18px) rotate(12deg)}}
+section{padding:80px 6vw;max-width:1250px;margin:auto}
+.tag{display:inline-block;background:var(--yellow);color:#0b2a5b;font-weight:700;font-size:.75rem;padding:4px 14px;border-radius:20px;letter-spacing:1px}
+h3.t{font-size:clamp(1.7rem,4vw,2.5rem);color:var(--navy);font-weight:800;margin:10px 0 8px}
+.sub{color:var(--muted);max-width:680px;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:22px;transition:.3s;border:1px solid var(--line)}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(30,111,217,.22)}
+.card h4{color:var(--navy);font-size:1.2rem;margin:8px 0 4px}.card p{font-size:.92rem}
+.fig{background:linear-gradient(160deg,#dcebff,#fff7da);border-radius:14px;padding:6px}
+.fig svg{width:100%;height:170px}
+.ico{font-size:2rem}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}.reveal.in{opacity:1;transform:none}
+dialog{border:0;border-radius:22px;max-width:480px;width:90%;padding:28px;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(11,42,91,.6)}dialog h4{color:var(--navy);font-size:1.5rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+@media(max-width:800px){.split,.hero{grid-template-columns:1fr}}
+.court{width:100%;max-width:430px;display:block;margin:auto}
+.cf{fill:var(--court)}.ln{stroke:#fff;stroke-width:2.5}.net{stroke:#0b2a5b;stroke-width:5}
+.pl{transition:transform .8s cubic-bezier(.6,-.2,.3,1.2)}.pl circle{fill:#1e6fd9;stroke:#fff;stroke-width:2.5}.pl.s circle{fill:#ffc933}.pl text{fill:#fff;font:700 11px Poppins,sans-serif;text-anchor:middle}.pl.s text{fill:#0b2a5b}.pl.l circle{fill:#e8453c}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:2px solid var(--blue);background:transparent;color:var(--navy);font:600 .85rem Poppins,sans-serif;padding:7px 16px;border-radius:30px;cursor:pointer;transition:.2s}
+.chip.on,.chip:hover{background:var(--blue);color:#fff}
+.info{background:var(--card);border-left:5px solid var(--yellow);border-radius:12px;padding:14px 18px;box-shadow:var(--shadow);min-height:90px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;justify-content:center}
+.step{flex:1 1 150px;max-width:190px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center;transition:.4s;position:relative}
+.step .n{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--navy);color:var(--card);width:30px;height:30px;border-radius:50%;font-weight:700;line-height:30px}
+.step.act{border-color:var(--yellow);transform:scale(1.07);box-shadow:0 0 0 5px rgba(255,201,51,.4)}
+.step .ico{font-size:2.4rem;margin-top:8px}.step p{font-size:.8rem}
+.arrow{align-self:center;font-size:1.6rem;color:var(--blue);font-weight:800}
+@media(max-width:700px){.arrow{display:none}.step{max-width:none}}
+.rules{list-style:none;padding:0;counter-reset:r;display:grid;gap:12px}
+.rules li{counter-increment:r;background:var(--card);padding:14px 18px 14px 64px;border-radius:14px;position:relative;box-shadow:var(--shadow)}
+.rules li::before{content:counter(r);position:absolute;left:16px;top:50%;transform:translateY(-50%);background:var(--yellow);color:#0b2a5b;width:34px;height:34px;border-radius:50%;text-align:center;line-height:34px;font-weight:800}
+.dim{background:var(--card);border-radius:20px;padding:14px;box-shadow:var(--shadow)}.dim svg{width:100%}
+.dim text{font:600 11px Poppins,sans-serif;fill:#0b2a5b}.dim .w{fill:#fff}
+.board{background:#0b2a5b;border-radius:22px;padding:24px;color:#fff;text-align:center;box-shadow:var(--shadow)}
+.sc{display:flex;justify-content:space-around;gap:10px}.sc div{flex:1}
+.num{font:800 4.2rem 'Poppins',monospace;background:#05142e;color:var(--yellow);border-radius:14px;margin:8px 0}
+.sb{background:#1e6fd9;color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:1.4rem;cursor:pointer;margin:3px}.sb:hover{background:var(--yellow);color:#0b2a5b}
+.msg{min-height:28px;color:var(--yellow);font-weight:600;margin-top:10px}
+details{background:var(--card);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);margin-bottom:10px}summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.quiz{background:var(--card);border-radius:22px;padding:28px;box-shadow:var(--shadow);max-width:720px;margin:auto}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);color:var(--text);padding:12px 16px;border-radius:12px;margin:8px 0;font:500 .95rem Poppins,sans-serif;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--blue)}.opt.ok{background:#c9f2d3;border-color:#2e9d4f;color:#12361c}.opt.no{background:#ffd0cc;border-color:#d84a3f;color:#4a110d}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--yellow);transition:.4s}
+footer{background:#0b2a5b;color:#cfe0ff;text-align:center;padding:50px 6vw}footer q{display:block;color:var(--yellow);font-size:1.3rem;font-weight:700;margin-bottom:10px}
+#top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:0;background:var(--yellow);color:#0b2a5b;font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.3s;z-index:60}#top.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<nav><b>VÔLEI<span>.EDU</span></b><button id="burger" aria-label="Menu">☰</button>
+<ul id="menu"><li><a href="#fundamentos">Fundamentos</a></li><li><a href="#posicoes">Posições</a></li><li><a href="#sistemas">Sistemas</a></li><li><a href="#jogada">Jogada</a></li><li><a href="#rodizio">Rodízio</a></li><li><a href="#taticas">Táticas</a></li><li><a href="#regras">Regras</a></li><li><a href="#quadra">Quadra</a></li><li><a href="#pontuacao">Pontuação</a></li><li><a href="#mente">Mente</a></li><li><a href="#quiz">Quiz</a></li></ul></nav>
+
+<header class="hero" id="inicio">
+<div><span class="tag">VOLEIBOL</span><h1>JOGO DE <em>VÔLEI</em></h1><h2>Aprenda do básico ao avançado</h2>
+<p>O voleibol é um esporte coletivo disputado por duas equipes de seis jogadores, separadas por uma rede. O objetivo é fazer a bola tocar o solo da quadra adversária, respeitando no máximo três toques por equipe. Aqui você aprende fundamentos, posições, táticas e regras de forma visual e interativa.</p>
+<a class="btn" href="#fundamentos">COMEÇAR A APRENDER</a></div>
+<svg viewBox="0 0 400 380" aria-label="Ilustração de um ataque no vôlei"><ellipse cx="200" cy="340" rx="170" ry="22" fill="#ffffff22"/><rect x="40" y="170" width="320" height="10" fill="#fff"/><g stroke="#ffc933" stroke-width="3" stroke-dasharray="4 8"><line x1="60" y1="180" x2="60" y2="330"/><line x1="340" y1="180" x2="340" y2="330"/></g>
+<g stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none"><line x1="180" y1="290" x2="180" y2="200"/><line x1="180" y1="290" x2="160" y2="335"/><line x1="180" y1="290" x2="210" y2="335"/><line x1="180" y1="215" x2="235" y2="130"/><line x1="180" y1="215" x2="140" y2="170"/></g><circle cx="180" cy="175" r="22" fill="#ffc933"/>
+<g class="ball"><circle cx="270" cy="95" r="42" fill="#fff"/><path d="M228 95a42 42 0 0 1 84 0M240 62q30 40 0 66M300 62q-30 40 0 66" stroke="#1e6fd9" stroke-width="6" fill="none"/><path d="M232 80q38 22 76 0" stroke="#ffc933" stroke-width="6" fill="none"/></g></svg>
+</header>
+
+<section id="fundamentos"><span class="tag">1</span><h3 class="t">Fundamentos Técnicos</h3><p class="sub">Os seis movimentos que sustentam todo o jogo. Clique em “Saiba mais” para ver os detalhes.</p><div class="grid" id="fund"></div></section>
+
+<section id="posicoes"><span class="tag">2</span><h3 class="t">Posições e Funções</h3><p class="sub">Escolha uma função para ver o que ela faz e onde costuma atuar na quadra.</p>
+<div class="split"><div><svg id="posCourt" class="court" viewBox="0 0 200 190"></svg></div><div><div class="chips" id="posChips"></div><div class="info" id="posInfo"></div></div></div></section>
+
+<section id="sistemas"><span class="tag">3</span><h3 class="t">Sistemas de Jogo</h3><p class="sub">Os jogadores em amarelo são levantadores; os azuis, atacantes.</p><div class="grid" id="sys"></div></section>
+
+<section id="jogada"><span class="tag">4</span><h3 class="t">Passo a Passo da Jogada</h3><p class="sub">Uma jogada completa, da saque à defesa. Acompanhe a sequência.</p><div class="steps" id="steps"></div><div style="text-align:center"><button class="btn" id="play">▶ REPRODUZIR SEQUÊNCIA</button></div></section>
+
+<section id="rodizio"><span class="tag">5</span><h3 class="t">Rodízio</h3><p class="sub">Toda vez que uma equipe recupera o direito de sacar, seus jogadores giram uma posição no sentido horário.</p>
+<div class="split"><div><svg id="rotCourt" class="court" viewBox="0 0 200 190"></svg><div style="text-align:center"><button class="btn sm" id="rotBtn">↻ GIRAR RODÍZIO</button> <button class="btn sm" id="rotReset" style="background:var(--blue);color:#fff">Reiniciar</button></div></div>
+<div><div class="info" id="rotInfo"></div><details open><summary>Quando acontece?</summary><p>Quando a equipe que recebeu o saque conquista o ponto e passa a sacar.</p></details><details><summary>Como os jogadores mudam?</summary><p>2→1 (vai sacar), 1→6, 6→5, 5→4, 4→3 e 3→2. A ordem inicial deve ser mantida o tempo todo.</p></details><details><summary>Por que respeitar a ordem?</summary><p>Jogar fora de posição é falta e dá o ponto ao adversário. A ordem também garante a distribuição equilibrada de ataque e defesa.</p></details></div></div></section>
+
+<section id="taticas"><span class="tag">6</span><h3 class="t">Táticas Principais</h3><p class="sub">Estratégias que transformam bons fundamentos em vitórias.</p><div class="grid" id="tat"></div></section>
+
+<section id="regras"><span class="tag">7</span><h3 class="t">Regras Principais</h3><p class="sub">O essencial para entender uma partida.</p><ol class="rules">
+<li>Cada equipe possui seis jogadores em quadra.</li><li>A equipe pode dar até três toques antes de devolver a bola, sem contar o contato de bloqueio.</li><li>A bola não pode tocar o chão dentro da própria quadra.</li><li>O jogador não pode dar dois toques consecutivos, respeitadas as exceções previstas nas regras.</li><li>É proibido tocar na rede durante a ação de jogar a bola.</li><li>O saque deve ser realizado atrás da linha de fundo.</li><li>Os jogadores precisam respeitar as regras de posicionamento e rodízio.</li></ol></section>
+
+<section id="quadra"><span class="tag">8</span><h3 class="t">Dimensões Oficiais da Quadra</h3><p class="sub">Vista de cima, com as principais marcações.</p>
+<div class="split"><div class="dim"><svg viewBox="0 0 400 230"><rect x="40" y="40" width="320" height="160" fill="#f0a04b" stroke="#fff" stroke-width="3"/><rect x="40" y="40" width="320" height="160" fill="none" stroke="#0b2a5b" stroke-width="1" opacity=".3"/>
+<line x1="200" y1="30" x2="200" y2="210" stroke="#0b2a5b" stroke-width="5"/><line x1="147" y1="40" x2="147" y2="200" stroke="#fff" stroke-width="3"/><line x1="253" y1="40" x2="253" y2="200" stroke="#fff" stroke-width="3"/><rect x="360" y="40" width="30" height="160" fill="#ffc93355" stroke="#ffc933" stroke-dasharray="4"/>
+<text x="200" y="22" text-anchor="middle">Rede / linha central</text><text x="200" y="224" text-anchor="middle">18 m</text><text x="20" y="125" transform="rotate(-90 20 125)" text-anchor="middle">9 m</text>
+<text x="173" y="125" text-anchor="middle" class="w" transform="rotate(-90 173 125)">Zona de ataque (3 m)</text><text x="147" y="55" text-anchor="middle" class="w" font-size="9">Linha de ataque</text><text x="100" y="125" text-anchor="middle" class="w">Zona de defesa</text><text x="300" y="125" text-anchor="middle" class="w">Zona de defesa</text><text x="375" y="125" text-anchor="middle" transform="rotate(90 375 125)" style="font-size:9px">Zona de saque</text></svg></div>
+<div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><div class="ico">📏</div><h4>18 × 9 m</h4><p>Comprimento e largura, divididos em duas metades de 9 × 9 m.</p></div><div class="card"><div class="ico">♂️</div><h4>2,43 m</h4><p>Altura da rede masculina.</p></div><div class="card"><div class="ico">♀️</div><h4>2,24 m</h4><p>Altura da rede feminina.</p></div><div class="card"><div class="ico">➖</div><h4>Linha de ataque</h4><p>Fica a 3 m da rede e separa a zona de ataque da zona de defesa.</p></div></div></div></section>
+
+<section id="pontuacao"><span class="tag">9</span><h3 class="t">Pontuação</h3><p class="sub">Teste o placar e veja as regras de set funcionando.</p>
+<div class="split"><div><ul style="padding-left:20px;display:grid;gap:8px"><li>Partidas em melhor de cinco sets.</li><li>Os quatro primeiros sets vão até <b>25 pontos</b>.</li><li>O quinto set, se necessário, vai até <b>15 pontos</b>.</li><li>É preciso ter <b>2 pontos de vantagem</b> para vencer o set.</li><li>Cada jogada vale um ponto, independentemente de quem sacou.</li></ul></div>
+<div class="board"><div id="setLabel" style="font-weight:600">SET 1 · Até 25 pontos</div><div class="sc"><div><b>EQUIPE A</b><div class="num" id="sa">0</div><button class="sb" data-t="a" data-d="1">+</button><button class="sb" data-t="a" data-d="-1">−</button><p>Sets: <b id="wa">0</b></p></div><div><b>EQUIPE B</b><div class="num" id="sb">0</div><button class="sb" data-t="b" data-d="1">+</button><button class="sb" data-t="b" data-d="-1">−</button><p>Sets: <b id="wb">0</b></p></div></div><div class="msg" id="scMsg"></div><button class="btn sm" id="nextSet" hidden>PRÓXIMO SET</button> <button class="btn sm" id="resetAll" style="background:#fff">Zerar partida</button></div></div></section>
+
+<section id="mente"><span class="tag">10</span><h3 class="t">Mentalidade e Estratégia</h3><p class="sub">Vôlei também se joga com a cabeça e com o grupo.</p><div class="grid" id="mind"></div></section>
+
+<section id="dicas"><span class="tag">11</span><h3 class="t">Dicas Finais</h3><p class="sub">Para evoluir de verdade, siga este caminho.</p><div class="grid" id="tips"></div></section>
+
+<section id="quiz"><span class="tag">QUIZ</span><h3 class="t">Teste seus conhecimentos</h3><div class="quiz" id="quizBox"></div></section>
+
+<footer><q>“Sozinhos jogamos bem; juntos, vencemos.”</q><p>Trabalho em equipe é o que transforma jogadores em time. · Jogo de Vôlei — Aprenda do básico ao avançado</p></footer>
+<button id="top" aria-label="Voltar ao topo">↑</button>
+<dialog id="dlg"><h4 id="dT"></h4><p id="dB" style="margin:12px 0"></p><button class="btn sm" onclick="dlg.close()">FECHAR</button></dialog>
+
+<script>
+const $=s=>document.querySelector(s),dlg=$('#dlg');
+const POS={1:[165,135],2:[165,50],3:[100,50],4:[35,50],5:[35,135],6:[100,135]};
+const court=inner=>`<rect x="5" y="22" width="190" height="162" rx="6" class="cf"/><line x1="5" y1="77" x2="195" y2="77" class="ln"/><rect x="5" y="22" width="190" height="162" rx="6" fill="none" class="ln"/><line x1="5" y1="20" x2="195" y2="20" class="net"/>${inner}`;
+const pl=(p,l,c='')=>`<g class="pl ${c}" style="transform:translate(${POS[p][0]}px,${POS[p][1]}px)"><circle r="14"/><text y="4">${l}</text></g>`;
+const F=[
+["Saque","🏐","Inicia a jogada, enviando a bola ao campo adversário.","Pode ser por baixo, “viagem” ou flutuante. O sacador deve estar atrás da linha de fundo e tem 8 segundos após o apito. Um bom saque dificulta a recepção do adversário.",[150,80,230,90,175,20]],
+["Manchete","🙌","Usada principalmente para receber saques e defender ataques.","Braços estendidos e unidos, joelhos flexionados. A bola toca nos antebraços e deve ser direcionada ao levantador com um movimento controlado das pernas.",[165,160,200,160,182,185]],
+["Levantamento","☝️","Toque que prepara a bola para o atacante finalizar.","Feito com as pontas dos dedos acima da testa. Exige precisão, pois a qualidade do levantamento determina a força do ataque.",[145,70,215,70,180,38]],
+["Ataque","💥","Movimento ofensivo para mandar a bola ao campo adversário.","Corrida de aproximação, salto e golpe na bola com a mão aberta. Pode ser potente (cortada) ou colocado, explorando espaços vazios.",[130,150,230,40,245,15]],
+["Bloqueio","🛡️","Ação junto à rede para impedir ou dificultar o ataque.","Salto com braços estendidos acima da rede, mãos firmes e abertas. Pode ser individual, duplo ou triplo.",[150,35,210,35,180,70]],
+["Defesa","🤸","Evita que a bola toque o chão após um ataque.","Postura baixa, atenção ao atacante e rapidez de reação. Inclui manchete, rolamentos e mergulhos.",[130,230,170,238,95,255]]];
+const fig=a=>`<svg viewBox="0 0 360 280"><ellipse cx="180" cy="262" rx="110" ry="8" fill="#0b2a5b22"/><g stroke="#0b2a5b" stroke-width="12" stroke-linecap="round"><line x1="180" y1="150" x2="180" y2="215"/><line x1="180" y1="215" x2="155" y2="258"/><line x1="180" y1="215" x2="207" y2="258"/><line x1="180" y1="150" x2="${a[0]}" y2="${a[1]}"/><line x1="180" y1="150" x2="${a[2]}" y2="${a[3]}"/></g><circle cx="180" cy="125" r="20" fill="#1e6fd9"/><circle cx="${a[4]}" cy="${a[5]-18<10?18:a[5]}" r="22" fill="#fff" stroke="#ffc933" stroke-width="5"/></svg>`;
+$('#fund').innerHTML=F.map((f,i)=>`<div class="card reveal"><div class="fig">${fig(f[4])}</div><h4>${f[1]} ${i+1}. ${f[0]}</h4><p>${f[2]}</p><button class="btn sm" data-f="${i}">SAIBA MAIS</button></div>`).join('');
+$('#fund').onclick=e=>{const i=e.target.dataset.f;if(i==null)return;$('#dT').textContent=F[i][0];$('#dB').textContent=F[i][3];dlg.showModal()};
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+const R={Levantador:["Levantador",[1],"Organiza as jogadas e realiza os levantamentos. É o “cérebro” da equipe."],Ponteiros:["Ponteiros",[4,5],"Participam da recepção e atacam pelas extremidades da rede."],Oposto:["Oposto",[2],"Atua principalmente no ataque e pode ajudar no bloqueio."],Centrais:["Centrais",[3],"Responsáveis pelos bloqueios e pelos ataques rápidos no meio da rede."],Líbero:["Líbero",[6],"Especialista em defesa e recepção, usa uniforme diferente e tem regras específicas: não saca, não ataca acima da rede e não bloqueia."]};
+const L={1:"LEV",2:"OP",3:"CEN",4:"PON",5:"PON",6:"LIB"};
+function drawPos(sel){$('#posCourt').innerHTML=court([1,2,3,4,5,6].map(p=>{const on=!sel||R[sel][1].includes(p);return `<g opacity="${on?1:.3}">${pl(p,L[p],p==1?'s':p==6?'l':'')}</g>`}).join(''))}
+$('#posChips').innerHTML=Object.keys(R).map(k=>`<button class="chip" data-r="${k}">${k}</button>`).join('');
+$('#posChips').onclick=e=>{const k=e.target.dataset.r;if(!k)return;document.querySelectorAll('#posChips .chip').forEach(c=>c.classList.toggle('on',c===e.target));$('#posInfo').innerHTML=`<b>${R[k][0]}</b><br>${R[k][2]}`;drawPos(k)};
+drawPos();$('#posInfo').textContent='Selecione uma função ao lado.';
+const SYS=[["Sistema 4x2",['s','a','a','s','a','a'],"Quatro atacantes e dois levantadores. O levantador da linha de frente também pode ser opção de ataque. É comum em categorias iniciais, pela simplicidade."],["Sistema 5x1",['s','a','a','a','a','a'],"Cinco atacantes e apenas um levantador, que atua em todas as rotações. Dá padrão às jogadas e é o mais usado no alto rendimento."],["Sistema 6x2",['s','a','a','s','a','a'],"Seis atacantes e dois levantadores; o levantador da frente ataca e o de trás levanta. Exige jogadores versáteis e boa troca de funções."]];
+$('#sys').innerHTML=SYS.map((s,i)=>`<div class="card reveal"><svg class="court" viewBox="0 0 200 190">${court([1,2,3,4,5,6].map(p=>pl(p,s[1][p-1]=='s'?'LEV':'ATQ',s[1][p-1]=='s'?'s':'')).join(''))}</svg><h4>${s[0]}</h4><p>${s[2]}</p></div>`).join('');
+const ST=[["Saque","🏐","Inicia a jogada, enviando a bola ao adversário."],["Recepção","🙌","A equipe adversária recebe a bola, com manchete."],["Levantamento","☝️","O levantador prepara a bola para o atacante."],["Ataque","💥","O atacante finaliza a jogada com força ou precisão."],["Bloqueio","🛡️","Jogadores na rede tentam parar o ataque."],["Defesa","🤸","A equipe protege o chão e a jogada continua."]];
+$('#steps').innerHTML=ST.map((s,i)=>`<div class="step" id="st${i}"><span class="n">${i+1}</span><div class="ico">${s[1]}</div><b>${s[0]}</b><p>${s[2]}</p></div>${i<5?'<span class="arrow">➜</span>':''}`).join('');
+let timer;$('#play').onclick=()=>{clearInterval(timer);let i=0;const go=()=>{document.querySelectorAll('.step').forEach((e,k)=>e.classList.toggle('act',k==i));if(++i>6){clearInterval(timer);document.querySelectorAll('.step').forEach(e=>e.classList.remove('act'))}};go();timer=setInterval(go,1100)};
+const ORD=[2,1,6,5,4,3];let rot=0;const NM=['A','B','C','D','E','F'];
+$('#rotCourt').innerHTML=court(NM.map((n,i)=>`<g class="pl ${i==1?'s':''}" id="rp${i}"><circle r="14"/><text y="4">${n}</text></g>`).join(''));
+function drawRot(){NM.forEach((n,i)=>{const p=ORD[(i+rot)%6];$('#rp'+i).style.transform=`translate(${POS[p][0]}px,${POS[p][1]}px)`});$('#rotInfo').innerHTML=`<b>Rotação ${rot+1} de 6</b><br>O jogador <b>${NM[(6-rot)%6]}</b> está na posição 2 e o jogador <b>${NM[(7-rot)%6]}</b> está na posição 1 (saque). O giro segue o sentido horário: 2→1→6→5→4→3→2.`}
+const sa=ORD[0];drawRot();$('#rotBtn').onclick=()=>{rot=(rot+1)%6;drawRot()};$('#rotReset').onclick=()=>{rot=0;drawRot()};
+const card=(d)=>d.map(x=>`<div class="card reveal"><div class="ico">${x[0]}</div><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('');
+$('#tat').innerHTML=card([["⚡","Ataques rápidos","Bolas baixas e velozes, geralmente com os centrais, que surpreendem o bloqueio."],["🎯","Espaços vazios","Colocar a bola onde a defesa adversária não está."],["🧱","Bloqueio duplo","Dois jogadores juntos na rede, cobrindo mais área."],["🛟","Defesa organizada","Cada jogador cobre uma região e todos se ajudam."],["🔀","Variação de jogadas","Alternar ataques e levantadores para evitar previsibilidade."],["🗣️","Comunicação","Falar durante a jogada evita choques e dúvidas."]]);
+$('#mind').innerHTML=card([["🎯","Foco","Manter a concentração durante toda a partida."],["📣","Comunicação","Conversar e orientar os companheiros."],["💪","Confiança","Acreditar nas próprias habilidades e na equipe."],["🤝","Trabalho em equipe","Todos os jogadores são importantes."],["🔥","Resiliência","Manter a dedicação mesmo diante das dificuldades."]]);
+$('#tips').innerHTML=card([["🔁","Pratique","Treine os fundamentos regularmente."],["💬","Converse","Desenvolva a comunicação com a equipe."],["📍","Posicione-se","Trabalhe o posicionamento em quadra."],["🏃","Agilidade","Aprimore coordenação e agilidade."],["👀","Observe","Aprenda a ler o jogo."],["🤗","Respeite","Valorize companheiros e adversários."]]);
+let A=0,B=0,wa=0,wb=0,set=1,lock=false;const lim=()=>set==5?15:25;
+function paint(){$('#sa').textContent=A;$('#sb').textContent=B;$('#wa').textContent=wa;$('#wb').textContent=wb;$('#setLabel').textContent=`SET ${set} · Até ${lim()} pontos`}
+document.querySelectorAll('.sb').forEach(b=>b.onclick=()=>{if(lock)return;const d=+b.dataset.d;if(b.dataset.t=='a')A=Math.max(0,A+d);else B=Math.max(0,B+d);paint();const m=Math.max(A,B);let msg='';if(m>=lim()&&Math.abs(A-B)>=2){const w=A>B?'A':'B';A>B?wa++:wb++;lock=true;paint();msg=`Equipe ${w} venceu o set!`;if(wa==3||wb==3)msg=`🏆 Equipe ${w} venceu a partida por ${Math.max(wa,wb)} sets a ${Math.min(wa,wb)}!`;else $('#nextSet').hidden=false}else if(m>=lim()-1&&A+B>0)msg='Atenção: é preciso abrir 2 pontos de vantagem.';$('#scMsg').textContent=msg});
+$('#nextSet').onclick=()=>{set++;A=B=0;lock=false;$('#nextSet').hidden=true;$('#scMsg').textContent='';paint()};
+$('#resetAll').onclick=()=>{A=B=wa=wb=0;set=1;lock=false;$('#nextSet').hidden=true;$('#scMsg').textContent='';paint()};
+const Q=[["Quantos jogadores cada equipe tem em quadra?",["4","5","6","7"],2],["Quantos toques uma equipe pode dar antes de devolver a bola?",["2","3","4","5"],1],["Qual função é especialista em defesa e recepção?",["Oposto","Central","Líbero","Levantador"],2],["Qual a altura da rede masculina?",["2,24 m","2,43 m","2,50 m","2,00 m"],1],["Até quantos pontos vai o quinto set?",["15","20","21","25"],0],["Qual fundamento prepara a bola para o atacante?",["Levantamento","Saque","Bloqueio","Defesa"],0],["Qual é o tamanho da quadra?",["15 × 8 m","18 × 9 m","20 × 10 m","16 × 8 m"],1],["Em qual sistema há apenas um levantador?",["4x2","5x1","6x2","3x3"],1]];
+let qi=0,pts=0;
+function quiz(){const b=$('#quizBox');if(qi>=Q.length){const m=pts>=7?'Craque da quadra! 🏆':pts>=5?'Bom jogo! Continue treinando. 💪':'Revise o conteúdo e tente de novo. 📚';b.innerHTML=`<div class="bar"><i style="width:100%"></i></div><h4 style="color:var(--navy);font-size:1.6rem">Resultado: ${pts} de ${Q.length}</h4><p style="margin:10px 0">${m}</p><button class="btn sm" id="again">REFAZER QUIZ</button>`;$('#again').onclick=()=>{qi=pts=0;quiz()};return}
+const q=Q[qi];b.innerHTML=`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><p style="color:var(--muted)">Pergunta ${qi+1} de ${Q.length}</p><h4 style="color:var(--navy);margin:6px 0">${q[0]}</h4>${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}`;
+b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{const i=+o.dataset.i;b.querySelectorAll('.opt').forEach((x,k)=>{x.disabled=true;if(k==q[2])x.classList.add('ok')});if(i==q[2])pts++;else o.classList.add('no');setTimeout(()=>{qi++;quiz()},1100)})}
+quiz();
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');$('#menu').onclick=()=>$('#menu').classList.remove('open');
+const tp=$('#top');addEventListener('scroll',()=>tp.classList.toggle('show',scrollY>500));tp.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
